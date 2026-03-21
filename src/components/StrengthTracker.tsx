@@ -294,7 +294,9 @@ export default function StrengthTracker() {
                     tick={{ fill: "rgba(255,255,255,0.2)", fontSize: 10, fontFamily: "'Space Mono', monospace" }} />
                   <YAxis stroke="transparent"
                     tick={{ fill: "rgba(255,255,255,0.2)", fontSize: 10, fontFamily: "'Space Mono', monospace" }}
-                    domain={["dataMin - 5", "dataMax + 10"]} />
+                    domain={[(min: number) => Math.floor(min / 5) * 5, (max: number) => Math.ceil(max / 5) * 5 + 5]}
+                    tickCount={7}
+                    allowDecimals={false} />
                   <Tooltip content={<CustomTooltip />} />
                   {[0, 1, 2].map((i) => (
                     <Line key={i} type="monotone" dataKey={`s${i + 1}`} name={`Set ${i + 1}`}
