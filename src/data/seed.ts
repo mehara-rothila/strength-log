@@ -1,3 +1,7 @@
+export const KG_EXERCISES = ["Dumbbell Pullover"];
+
+export const getUnit = (exercise: string) => KG_EXERCISES.includes(exercise) ? "kg" : "lbs";
+
 export const EXERCISES = [
   "Leg Extension",
   "Dumbbell Pullover",
