@@ -4,3 +4,10 @@ body {
   margin: 0;
   padding: 0;
 }
+
+/* Hide scrollbar on mobile exercise tabs */
+::-webkit-scrollbar {
+  height: 0;
+  width: 0;
+}
+

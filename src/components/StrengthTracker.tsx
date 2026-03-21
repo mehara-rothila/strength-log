@@ -184,51 +184,74 @@ export default function StrengthTracker() {
       }}>
 
         {/* Sidebar */}
-        <div style={isWide ? { width: 220, flexShrink: 0, position: "sticky", top: 28 } : { marginBottom: 24 }}>
+        <div style={isWide ? { width: 220, flexShrink: 0, position: "sticky", top: 28 } : { marginBottom: 20 }}>
           <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: 3, color: "rgba(255,255,255,0.2)", marginBottom: 10, textTransform: "uppercase" }}>Exercises</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            {exercises.map((ex, i) => {
-              const isActive = selected === ex;
-              const c = EXERCISE_COLORS[i % EXERCISE_COLORS.length];
-              const count = Object.values(data).filter(day => day.some(d => d.exercise === ex)).length;
-              return (
-                <button key={ex} onClick={() => setSelected(ex)} style={{
-                  display: "flex", alignItems: "center", gap: 12, padding: "10px 14px",
-                  borderRadius: 10, border: "none", fontSize: 12, fontWeight: isActive ? 700 : 500,
-                  cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
-                  background: isActive ? "rgba(255,255,255,0.06)" : "transparent",
-                  color: isActive ? "#fff" : "rgba(255,255,255,0.35)",
-                }}>
-                  <div style={{
-                    width: 4, height: isActive ? 20 : 4, borderRadius: 2,
-                    background: isActive ? c : "rgba(255,255,255,0.1)",
-                    transition: "all 0.2s",
-                  }} />
-                  <span style={{ flex: 1, textAlign: "left" }}>{ex}</span>
-                  {count > 0 && <span style={{ fontSize: 9, fontFamily: "'Space Mono', monospace", opacity: 0.4 }}>{count}</span>}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Set Legend */}
-          <div style={{
-            marginTop: 20, padding: "14px 16px",
-            background: "rgba(255,255,255,0.02)", borderRadius: 12,
-            border: "1px solid rgba(255,255,255,0.04)",
-          }}>
-            <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: 2, color: "rgba(255,255,255,0.2)", marginBottom: 10 }}>LEGEND</div>
-            {["Set 1", "Set 2", "Set 3"].map((l, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                <div style={{ width: 16, height: 2, borderRadius: 1, background: SET_COLORS[i] }} />
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", fontWeight: 500 }}>{l}</span>
-              </div>
-            ))}
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.04)" }}>
-              <div style={{ width: 8, height: 8, borderRadius: "50%", border: "2px solid #F87171", boxSizing: "border-box" }} />
-              <span style={{ fontSize: 10, color: "rgba(255,255,255,0.25)" }}>Under 10 reps</span>
+          {isWide ? (
+            <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+              {exercises.map((ex, i) => {
+                const isActive = selected === ex;
+                const c = EXERCISE_COLORS[i % EXERCISE_COLORS.length];
+                const count = Object.values(data).filter(day => day.some(d => d.exercise === ex)).length;
+                return (
+                  <button key={ex} onClick={() => setSelected(ex)} style={{
+                    display: "flex", alignItems: "center", gap: 12, padding: "10px 14px",
+                    borderRadius: 10, border: "none", fontSize: 12, fontWeight: isActive ? 700 : 500,
+                    cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
+                    background: isActive ? "rgba(255,255,255,0.06)" : "transparent",
+                    color: isActive ? "#fff" : "rgba(255,255,255,0.35)",
+                  }}>
+                    <div style={{
+                      width: 4, height: isActive ? 20 : 4, borderRadius: 2,
+                      background: isActive ? c : "rgba(255,255,255,0.1)",
+                      transition: "all 0.2s",
+                    }} />
+                    <span style={{ flex: 1, textAlign: "left" }}>{ex}</span>
+                    {count > 0 && <span style={{ fontSize: 9, fontFamily: "'Space Mono', monospace", opacity: 0.4 }}>{count}</span>}
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          ) : (
+            <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 8, WebkitOverflowScrolling: "touch" }}>
+              {exercises.map((ex, i) => {
+                const isActive = selected === ex;
+                const c = EXERCISE_COLORS[i % EXERCISE_COLORS.length];
+                return (
+                  <button key={ex} onClick={() => setSelected(ex)} style={{
+                    flexShrink: 0, padding: "8px 14px",
+                    borderRadius: 20, border: "none", fontSize: 11, fontWeight: isActive ? 700 : 500,
+                    cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap",
+                    background: isActive ? "rgba(255,255,255,0.06)" : "transparent",
+                    color: isActive ? "#fff" : "rgba(255,255,255,0.35)",
+                    borderBottom: isActive ? `2px solid ${c}` : "2px solid transparent",
+                  }}>
+                    {ex}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Set Legend - desktop only */}
+          {isWide && (
+            <div style={{
+              marginTop: 20, padding: "14px 16px",
+              background: "rgba(255,255,255,0.02)", borderRadius: 12,
+              border: "1px solid rgba(255,255,255,0.04)",
+            }}>
+              <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: 2, color: "rgba(255,255,255,0.2)", marginBottom: 10 }}>LEGEND</div>
+              {["Set 1", "Set 2", "Set 3"].map((l, i) => (
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+                  <div style={{ width: 16, height: 2, borderRadius: 1, background: SET_COLORS[i] }} />
+                  <span style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", fontWeight: 500 }}>{l}</span>
+                </div>
+              ))}
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+                <div style={{ width: 8, height: 8, borderRadius: "50%", border: "2px solid #F87171", boxSizing: "border-box" }} />
+                <span style={{ fontSize: 10, color: "rgba(255,255,255,0.25)" }}>Under 10 reps</span>
+              </div>
+            </div>
+          )}
 
         </div>
 
