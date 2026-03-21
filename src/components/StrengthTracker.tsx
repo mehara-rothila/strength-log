@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from "recharts";
-import { EXERCISES, SEED } from "@/data/seed";
+import { EXERCISES, SEED, getUnit } from "@/data/seed";
 import type { DayLog } from "@/data/seed";
 
 const EXERCISE_COLORS = [
@@ -35,6 +35,7 @@ const formatDateFull = (d: string) => {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
+  const unit = payload[0]?.payload?.unit || "lbs";
   return (
     <div style={{
       background: "rgba(15,15,20,0.95)", backdropFilter: "blur(12px)",
@@ -49,7 +50,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: i < payload.length - 1 ? 10 : 0 }}>
             <div style={{ width: 3, height: 20, borderRadius: 2, background: p.color }} />
             <div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", letterSpacing: -0.3 }}>{p.value} <span style={{ fontSize: 10, fontWeight: 500, color: "rgba(255,255,255,0.4)" }}>lbs</span></div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", letterSpacing: -0.3 }}>{p.value} <span style={{ fontSize: 10, fontWeight: 500, color: "rgba(255,255,255,0.4)" }}>{unit}</span></div>
               <div style={{ fontSize: 10, fontWeight: 600, color: full ? "#34D399" : "#F87171", marginTop: 1 }}>{reps} reps</div>
             </div>
           </div>
@@ -125,11 +126,13 @@ export default function StrengthTracker() {
   };
 
   const exerciseData = getExerciseData();
+  const unit = getUnit(selected);
   const chartData = exerciseData.map((d) => ({
     date: d.date,
     s1: d.sets[0]?.w || 0, r1: d.sets[0]?.r || 0,
     s2: d.sets[1]?.w || 0, r2: d.sets[1]?.r || 0,
     s3: d.sets[2]?.w || 0, r3: d.sets[2]?.r || 0,
+    unit,
   }));
 
   const ci = exercises.indexOf(selected);
@@ -264,7 +267,7 @@ export default function StrengthTracker() {
             }}>
               <span style={{ fontSize: 14 }}>{progress.diff > 0 ? "\u2191" : "\u2193"}</span>
               <span style={{ fontSize: 12, fontWeight: 600, color: progress.diff > 0 ? "#34D399" : "#F87171" }}>
-                {progress.diff > 0 ? "+" : ""}{progress.diff}lbs peak ({progress.diff > 0 ? "+" : ""}{progress.pct}%)
+                {progress.diff > 0 ? "+" : ""}{progress.diff}{unit} peak ({progress.diff > 0 ? "+" : ""}{progress.pct}%)
               </span>
             </div>
           )}
@@ -333,14 +336,14 @@ export default function StrengthTracker() {
                         {formatDateFull(day.date)}
                       </div>
                       <div style={{ fontSize: 10, color: "rgba(255,255,255,0.2)", marginTop: 2, fontFamily: "'Space Mono', monospace" }}>
-                        Vol: {day.sets.reduce((sum, s) => sum + s.w * s.r, 0).toLocaleString()} lbs
+                        Vol: {day.sets.reduce((sum, s) => sum + s.w * s.r, 0).toLocaleString()} {unit}
                       </div>
                     </div>
                     <div style={{
                       fontSize: 20, fontWeight: 800, color: accent, fontFamily: "'Space Mono', monospace",
                       letterSpacing: -1,
                     }}>
-                      {day.max}<span style={{ fontSize: 10, fontWeight: 500, color: "rgba(255,255,255,0.2)", marginLeft: 2 }}>lbs</span>
+                      {day.max}<span style={{ fontSize: 10, fontWeight: 500, color: "rgba(255,255,255,0.2)", marginLeft: 2 }}>{unit}</span>
                     </div>
                   </div>
 
