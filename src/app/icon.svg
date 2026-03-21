@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0c0c10"/>
+  <g stroke="#E8453C" stroke-width="4" stroke-linecap="round" fill="none">
+    <!-- bar -->
+    <line x1="16" y1="32" x2="48" y2="32"/>
+    <!-- left plates -->
+    <rect x="12" y="22" width="6" height="20" rx="2" fill="#E8453C"/>
+    <rect x="6" y="26" width="6" height="12" rx="2" fill="#E8453C" opacity="0.6"/>
+    <!-- right plates -->
+    <rect x="46" y="22" width="6" height="20" rx="2" fill="#E8453C"/>
+    <rect x="52" y="26" width="6" height="12" rx="2" fill="#E8453C" opacity="0.6"/>
+  </g>
+</svg>
