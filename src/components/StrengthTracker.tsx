@@ -43,11 +43,12 @@ const CustomTooltip = ({ active, payload, label }: any) => {
       padding: "14px 18px", minWidth: 160, boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
     }}>
       <div style={{ fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.35)", letterSpacing: 2, marginBottom: 12, textTransform: "uppercase" }}>{formatDate(label)}</div>
-      {payload.map((p: any, i: number) => {
-        const reps = p.payload[`r${i + 1}`];
+      {[...payload].reverse().map((p: any) => {
+        const si = parseInt(p.dataKey.replace("s", ""));
+        const reps = p.payload[`r${si}`];
         const full = reps >= 10;
         return (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: i < payload.length - 1 ? 10 : 0 }}>
+          <div key={si} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
             <div style={{ width: 3, height: 20, borderRadius: 2, background: p.color }} />
             <div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", letterSpacing: -0.3 }}>{p.value} <span style={{ fontSize: 10, fontWeight: 500, color: "rgba(255,255,255,0.4)" }}>{unit}</span></div>
