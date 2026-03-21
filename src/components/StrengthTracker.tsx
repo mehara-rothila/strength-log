@@ -83,7 +83,7 @@ const GrainOverlay = () => (
 export default function StrengthTracker() {
   const [data, setData] = useState<DayLog>({});
   const [exercises] = useState(EXERCISES);
-  const [selected, setSelected] = useState("Lat Pull Down");
+  const [selected, setSelected] = useState(EXERCISES[0]);
   const [loading, setLoading] = useState(true);
   const [isWide, setIsWide] = useState(false);
 
