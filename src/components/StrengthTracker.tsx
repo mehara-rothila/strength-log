@@ -14,7 +14,6 @@ const EXERCISE_COLORS = [
 
 const SET_COLORS = ["#60A5FA", "#FBBF24", "#F87171"];
 
-const STORAGE_KEY = "gym-strength-logs-v8";
 
 const formatDate = (d: string) => {
   if (!d) return "";
@@ -96,26 +95,10 @@ export default function StrengthTracker() {
   }, []);
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        const s = JSON.parse(stored);
-        if (s.data && Object.keys(s.data).length > 0) {
-          setData(s.data);
-          setLoading(false);
-          return;
-        }
-      } catch { /* use seed */ }
-    }
     setData(SEED);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ data: SEED, exercises: EXERCISES }));
     setLoading(false);
   }, []);
 
-  const clearAll = () => {
-    setData({});
-    localStorage.removeItem(STORAGE_KEY);
-  };
 
   const getExerciseData = () => {
     const result: { date: string; sets: { w: number; r: number }[]; max: number }[] = [];
@@ -247,12 +230,6 @@ export default function StrengthTracker() {
             </div>
           </div>
 
-          <button onClick={clearAll} style={{
-            marginTop: 12, width: "100%", background: "transparent",
-            border: "1px solid rgba(255,80,80,0.1)", borderRadius: 10,
-            padding: "8px", color: "rgba(255,80,80,0.3)", fontSize: 10,
-            cursor: "pointer", fontFamily: "inherit", fontWeight: 500, letterSpacing: 1,
-          }}>RESET DATA</button>
         </div>
 
         {/* Main Content */}
