@@ -284,8 +284,10 @@ export default function StrengthTracker() {
           {/* Chart */}
           {chartData.length > 0 && (() => {
             const allWeights = chartData.flatMap(d => [d.s1, d.s2, d.s3]).filter(v => v > 0);
-            const yMin = Math.floor(Math.min(...allWeights) / 5) * 5;
-            const yMax = Math.ceil(Math.max(...allWeights) / 5) * 5 + 5;
+            const minW = Math.min(...allWeights);
+            const maxW = Math.max(...allWeights);
+            const yMin = Math.max(0, Math.floor((minW - 2) / 5) * 5);
+            const yMax = Math.ceil((maxW + 2) / 5) * 5;
             const yTicks: number[] = [];
             for (let v = yMin; v <= yMax; v += 5) yTicks.push(v);
             return (
