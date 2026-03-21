@@ -281,7 +281,13 @@ export default function StrengthTracker() {
           </div>
 
           {/* Chart */}
-          {chartData.length > 0 && (
+          {chartData.length > 0 && (() => {
+            const allWeights = chartData.flatMap(d => [d.s1, d.s2, d.s3]).filter(v => v > 0);
+            const yMin = Math.floor(Math.min(...allWeights) / 5) * 5;
+            const yMax = Math.ceil(Math.max(...allWeights) / 5) * 5 + 5;
+            const yTicks: number[] = [];
+            for (let v = yMin; v <= yMax; v += 5) yTicks.push(v);
+            return (
             <div style={{
               background: "rgba(255,255,255,0.02)", borderRadius: 16,
               padding: isWide ? "24px 20px 16px" : "16px 8px 8px",
@@ -294,9 +300,8 @@ export default function StrengthTracker() {
                     tick={{ fill: "rgba(255,255,255,0.2)", fontSize: 10, fontFamily: "'Space Mono', monospace" }} />
                   <YAxis stroke="transparent"
                     tick={{ fill: "rgba(255,255,255,0.2)", fontSize: 10, fontFamily: "'Space Mono', monospace" }}
-                    domain={[(min: number) => Math.floor(min / 5) * 5, (max: number) => Math.ceil(max / 5) * 5 + 5]}
-                    tickCount={7}
-                    allowDecimals={false} />
+                    domain={[yMin, yMax]}
+                    ticks={yTicks} />
                   <Tooltip content={<CustomTooltip />} />
                   {[0, 1, 2].map((i) => (
                     <Line key={i} type="monotone" dataKey={`s${i + 1}`} name={`Set ${i + 1}`}
@@ -308,7 +313,8 @@ export default function StrengthTracker() {
                 </LineChart>
               </ResponsiveContainer>
             </div>
-          )}
+            );
+          })()}
 
           {/* Sessions */}
           <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: 3, color: "rgba(255,255,255,0.2)", marginBottom: 14, textTransform: "uppercase" }}>Session History</div>
