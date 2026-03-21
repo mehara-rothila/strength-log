@@ -1,0 +1,26 @@
+export const EXERCISES = [
+  "Leg Extension",
+  "Dumbbell Pullover",
+  "Machine Chest Press",
+  "Lat Pull Down",
+  "Machine Seated Row",
+  "Machine Shoulder Press",
+  "Barbell Curl",
+  "Triceps Press Down",
+];
+
+export type SetData = { w: number; r: number };
+export type ExerciseEntry = { exercise: string; sets: SetData[] };
+export type DayLog = Record<string, ExerciseEntry[]>;
+
+export const SEED: DayLog = {
+  "2026-03-17": [
+    { exercise: "Leg Extension", sets: [{ w: 35, r: 10 }, { w: 40, r: 10 }, { w: 40, r: 10 }] },
+    { exercise: "Dumbbell Pullover", sets: [{ w: 16.5, r: 10 }, { w: 16.5, r: 10 }, { w: 22, r: 8 }] },
+    { exercise: "Machine Chest Press", sets: [{ w: 50, r: 10 }, { w: 60, r: 10 }, { w: 70, r: 9 }] },
+    { exercise: "Lat Pull Down", sets: [{ w: 50, r: 10 }, { w: 60, r: 10 }, { w: 80, r: 6 }] },
+    { exercise: "Machine Seated Row", sets: [{ w: 40, r: 10 }, { w: 40, r: 10 }, { w: 45, r: 10 }] },
+    { exercise: "Machine Shoulder Press", sets: [{ w: 45, r: 10 }, { w: 45, r: 10 }, { w: 50, r: 6 }] },
+    { exercise: "Triceps Press Down", sets: [{ w: 60, r: 10 }, { w: 70, r: 6 }, { w: 70, r: 6 }] },
+  ],
+};
