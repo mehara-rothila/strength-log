@@ -37,4 +37,14 @@ export const SEED: DayLog = {
     { exercise: "Barbell Curl", sets: [{ w: 5, r: 8 }, { w: 5, r: 8 }, { w: 7.5, r: 4 }] },
     { exercise: "Triceps Press Down", sets: [{ w: 60, r: 10 }, { w: 70, r: 10 }, { w: 80, r: 6 }] },
   ],
+  "2026-03-23": [
+    { exercise: "Leg Extension", sets: [{ w: 45, r: 10 }, { w: 45, r: 10 }, { w: 50, r: 10 }] },
+    { exercise: "Dumbbell Pullover", sets: [{ w: 7.5, r: 10 }, { w: 10, r: 10 }, { w: 10, r: 10 }] },
+    { exercise: "Machine Chest Press", sets: [{ w: 60, r: 10 }, { w: 70, r: 10 }, { w: 70, r: 10 }] },
+    { exercise: "Lat Pull Down", sets: [{ w: 60, r: 10 }, { w: 70, r: 10 }, { w: 70, r: 10 }] },
+    { exercise: "Machine Seated Row", sets: [{ w: 40, r: 10 }, { w: 50, r: 8 }, { w: 50, r: 8 }] },
+    { exercise: "Machine Shoulder Press", sets: [{ w: 35, r: 10 }, { w: 40, r: 10 }, { w: 50, r: 8 }] },
+    { exercise: "Barbell Curl", sets: [{ w: 2.5, r: 10 }, { w: 2.5, r: 10 }, { w: 2.5, r: 10 }] },
+    { exercise: "Triceps Press Down", sets: [{ w: 60, r: 10 }, { w: 70, r: 10 }, { w: 80, r: 8 }] },
+  ],
 };
