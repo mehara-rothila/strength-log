@@ -17,6 +17,16 @@ export type SetData = { w: number; r: number };
 export type ExerciseEntry = { exercise: string; sets: SetData[] };
 export type DayLog = Record<string, ExerciseEntry[]>;
 
+export type SleepLog = Record<string, number>;
+
+export const SLEEP_SEED: SleepLog = {
+  "2026-03-17": 4,
+  "2026-03-19": 5.5,
+  "2026-03-23": 6,
+  "2026-03-24": 7,
+  "2026-03-25": 5,
+};
+
 export const SEED: DayLog = {
   "2026-03-17": [
     { exercise: "Leg Extension", sets: [{ w: 35, r: 10 }, { w: 40, r: 10 }, { w: 40, r: 10 }] },

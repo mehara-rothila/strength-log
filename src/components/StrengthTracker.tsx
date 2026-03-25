@@ -6,6 +6,7 @@ import {
 } from "recharts";
 import { EXERCISES, SEED, getUnit } from "@/data/seed";
 import type { DayLog } from "@/data/seed";
+import Link from "next/link";
 
 const EXERCISE_COLORS = [
   "#E8453C", "#34D399", "#F59E0B", "#3B82F6", "#A855F7",
@@ -127,6 +128,14 @@ export default function StrengthTracker() {
     return { diff, pct: exerciseData[0].max > 0 ? ((diff / exerciseData[0].max) * 100).toFixed(0) : "0" };
   })() : null;
 
+  const readyToIncrease = exerciseData.length >= 2 && (() => {
+    const last = exerciseData[exerciseData.length - 1];
+    const prev = exerciseData[exerciseData.length - 2];
+    const lastTop = last.sets[last.sets.length - 1];
+    const prevTop = prev.sets[prev.sets.length - 1];
+    return lastTop && prevTop && lastTop.w === prevTop.w && lastTop.r >= 10 && prevTop.r >= 10;
+  })();
+
   const totalSessions = Object.keys(data).length;
   const totalVolume = Object.values(data).flat().reduce((sum, ex) => sum + ex.sets.reduce((s, set) => s + set.w * set.r, 0), 0);
 
@@ -153,7 +162,9 @@ export default function StrengthTracker() {
         <div style={{ maxWidth: 1080, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: isWide ? "flex-end" : "flex-start", flexDirection: isWide ? "row" : "column", gap: 16 }}>
             <div>
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 4, color: accent, textTransform: "uppercase", marginBottom: 8, fontFamily: "'Space Mono', monospace" }}>IP Fitness Club</div>
+              <div style={{ marginBottom: 8 }}>
+                <Link href="/recovery" style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2, color: "#0c0c10", textDecoration: "none", textTransform: "uppercase", fontFamily: "'Space Mono', monospace", background: "#A855F7", padding: "4px 12px", borderRadius: 20 }}>Recovery →</Link>
+              </div>
               <h1 style={{ fontSize: isWide ? 44 : 32, fontWeight: 900, margin: 0, letterSpacing: -1.5, lineHeight: 1, color: "#fff" }}>
                 Strength<br />
                 <span style={{ color: "rgba(255,255,255,0.15)" }}>Tracker</span>
@@ -276,8 +287,19 @@ export default function StrengthTracker() {
           {/* Exercise Title */}
           <div style={{ marginBottom: 20 }}>
             <h2 style={{ fontSize: isWide ? 28 : 22, fontWeight: 800, margin: "0 0 4px", letterSpacing: -0.5, color: "#fff" }}>{selected}</h2>
-            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.25)", fontWeight: 500 }}>
-              {exerciseData.length} session{exerciseData.length !== 1 ? "s" : ""} logged
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,0.25)", fontWeight: 500 }}>
+                {exerciseData.length} session{exerciseData.length !== 1 ? "s" : ""} logged
+              </span>
+              {readyToIncrease && (
+                <span style={{
+                  fontSize: 10, fontWeight: 700, color: "#34D399", letterSpacing: 1,
+                  background: "rgba(52,211,153,0.1)", padding: "3px 10px", borderRadius: 20,
+                  border: "1px solid rgba(52,211,153,0.2)",
+                }}>
+                  READY TO INCREASE
+                </span>
+              )}
             </div>
           </div>
 
